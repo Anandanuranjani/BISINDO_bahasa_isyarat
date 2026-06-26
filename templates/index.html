@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deteksi Bahasa Isyarat</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+
+    <script src="script.js" defer></script>
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Sign Language Detector</h1>
+
+      <div class="mode-switch">
+        <button id="mode-lstm" class="mode-pill active" onclick="switchMode('lstm')">Kata</button>
+        <button id="mode-rf" class="mode-pill" onclick="switchMode('rf')">Huruf / Angka</button>
+      </div>
+
+      <div class="cam-box">
+        <video id="webcam" autoplay playsinline style="display: none"></video>
+        <canvas id="output_canvas"></canvas>
+      </div>
+
+      <div class="result-card">
+        <div class="result-text" id="prediction">—</div>
+        <div class="acc-wrap">
+          <div class="acc-track">
+            <div class="acc-fill" id="conf-fill"></div>
+          </div>
+          <span class="acc-value" id="confidence">0%</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
